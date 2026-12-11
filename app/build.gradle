@@ -88,3 +88,16 @@ dependencies {
     androidTestImplementation 'androidx.test:runner:1.6.0-alpha04'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.0-alpha01'
 }
+
+// Windows: aidl writes its full command line (backslash paths such as "\util")
+// into a comment of the generated Java, and javac rejects "\u..." there as an
+// illegal unicode escape. Drop that line after generation.
+tasks.withType(com.android.build.gradle.tasks.AidlCompile).configureEach { t ->
+    t.doLast {
+        fileTree(t.sourceOutputDir.get().asFile).matching { include '**/*.java' }.each { f ->
+            def text = f.getText('UTF-8')
+            def fixed = text.replaceAll(/(?m)^ \* Using: .*$/, ' * Using: aidl')
+            if (fixed != text) f.setText(fixed, 'UTF-8')
+        }
+    }
+}
