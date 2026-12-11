@@ -240,7 +240,10 @@ public class Utility {
     // Mirrors the default managed -> parent picker filters of Android
     // (DefaultCrossProfileIntentFiltersUtils), but in the parent -> managed direction.
     private static void addPickerFiltersFromParent(DevicePolicyManager manager, ComponentName admin) {
-        final int flag = DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED;
+        // Counter-intuitive naming: FLAG_MANAGED_CAN_ACCESS_PARENT means "intents sent from
+        // the parent profile may be handled in the managed profile" (source = parent,
+        // target = managed). FLAG_PARENT_CAN_ACCESS_MANAGED is the managed -> parent direction.
+        final int flag = DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT;
 
         // ACTION_GET_CONTENT / ACTION_OPEN_DOCUMENT (system file picker, "Attach file")
         for (String action : new String[]{Intent.ACTION_GET_CONTENT, Intent.ACTION_OPEN_DOCUMENT}) {
