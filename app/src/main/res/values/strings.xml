@@ -117,4 +117,6 @@
 
     <!-- Formats -->
     <string name="format_minutes">%d min</string>
+    <string name="settings_pick_work_files">Work tab in file pickers</string>
+    <string name="settings_pick_work_files_desc">Let apps in the main profile pick files and photos from the work profile via the \"Work\" tab of the system file and photo pickers. Read-only, only the files you choose.</string>
 </resources>

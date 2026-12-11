@@ -82,6 +82,18 @@ public class SettingsManager {
         return mStorage.getBoolean(LocalStorageManager.PREF_BLOCK_CONTACTS_SEARCHING);
     }
 
+    // Allow apps in the main profile to pick files / photos from the work profile
+    // through the system pickers ("Work" tab in DocumentsUI and Photo Picker).
+    // Applied by the profile owner as cross-profile intent filters.
+    public void setPickWorkFilesFromMainEnabled(boolean enabled) {
+        mStorage.setBoolean(LocalStorageManager.PREF_DISABLE_PICK_WORK_FILES, !enabled);
+        syncSettingsToProfileBool(LocalStorageManager.PREF_DISABLE_PICK_WORK_FILES, !enabled);
+    }
+
+    public boolean getPickWorkFilesFromMainEnabled() {
+        return !mStorage.getBoolean(LocalStorageManager.PREF_DISABLE_PICK_WORK_FILES);
+    }
+
     // Set the enabled state of the auto freeze service
     // This does NOT need to be synchronized nor applied across profile
     public void setAutoFreezeServiceEnabled(boolean enabled) {

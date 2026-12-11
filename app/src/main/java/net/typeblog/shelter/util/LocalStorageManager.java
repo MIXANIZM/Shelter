@@ -18,6 +18,8 @@ public class LocalStorageManager {
     public static final String PREF_AUTO_FREEZE_DELAY = "auto_freeze_delay";
     public static final String PREF_BLOCK_CONTACTS_SEARCHING = "block_contacts_searching";
     public static final String PREF_PAYMENT_STUB = "payment_stub";
+    // Stored inverted so that the feature is ON by default (getBoolean defaults to false)
+    public static final String PREF_DISABLE_PICK_WORK_FILES = "disable_pick_work_files";
 
     private static final String LIST_DIVIDER = ",";
 

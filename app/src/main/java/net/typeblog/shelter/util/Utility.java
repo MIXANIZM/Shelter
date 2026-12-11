@@ -222,11 +222,65 @@ public class Utility {
                 browsableDefaultIntentFilter,
                 DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED);
 
+        // Let the main profile pick files / photos from the work profile
+        // through the system pickers. Without these filters, the "Work" tab
+        // in DocumentsUI and the Photo Picker shows "blocked by your IT admin".
+        // The reverse direction (work -> main) is allowed by Android's defaults.
+        if (SettingsManager.getInstance().getPickWorkFilesFromMainEnabled()) {
+            addPickerFiltersFromParent(manager, adminComponent);
+        }
+
         // Block contacts searching optionally
         manager.setCrossProfileContactsSearchDisabled(adminComponent,
                 SettingsManager.getInstance().getBlockContactsSearchingEnabled());
 
         manager.setProfileEnabled(adminComponent);
+    }
+
+    // Mirrors the default managed -> parent picker filters of Android
+    // (DefaultCrossProfileIntentFiltersUtils), but in the parent -> managed direction.
+    private static void addPickerFiltersFromParent(DevicePolicyManager manager, ComponentName admin) {
+        final int flag = DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED;
+
+        // ACTION_GET_CONTENT / ACTION_OPEN_DOCUMENT (system file picker, "Attach file")
+        for (String action : new String[]{Intent.ACTION_GET_CONTENT, Intent.ACTION_OPEN_DOCUMENT}) {
+            IntentFilter f = new IntentFilter(action);
+            f.addCategory(Intent.CATEGORY_DEFAULT);
+            f.addCategory(Intent.CATEGORY_OPENABLE);
+            addAnyDataType(f);
+            manager.addCrossProfileIntentFilter(admin, f, flag);
+        }
+
+        // ACTION_PICK for images / videos (older gallery pickers)
+        IntentFilter pick = new IntentFilter(Intent.ACTION_PICK);
+        pick.addCategory(Intent.CATEGORY_DEFAULT);
+        addDataType(pick, "image/*");
+        addDataType(pick, "video/*");
+        manager.addCrossProfileIntentFilter(admin, pick, flag);
+
+        // MediaStore.ACTION_PICK_IMAGES (Android 13+ system Photo Picker)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            IntentFilter photos = new IntentFilter(MediaStore.ACTION_PICK_IMAGES);
+            photos.addCategory(Intent.CATEGORY_DEFAULT);
+            manager.addCrossProfileIntentFilter(admin, photos, flag);
+
+            IntentFilter photosTyped = new IntentFilter(MediaStore.ACTION_PICK_IMAGES);
+            photosTyped.addCategory(Intent.CATEGORY_DEFAULT);
+            addAnyDataType(photosTyped);
+            manager.addCrossProfileIntentFilter(admin, photosTyped, flag);
+        }
+    }
+
+    private static void addAnyDataType(IntentFilter f) {
+        addDataType(f, "*/*");
+    }
+
+    private static void addDataType(IntentFilter f, String type) {
+        try {
+            f.addDataType(type);
+        } catch (IntentFilter.MalformedMimeTypeException ignored) {
+            // Constant types, cannot happen
+        }
     }
 
     public static void enforceUserRestrictions(Context context) {
