@@ -1,6 +1,7 @@
 # Builds the release APK and signs it with the permanent key, so that it installs over the previous version.
 # Needs Android Studio with an SDK. The key is not in the repository: it lives in the "keys" folder next to
 # the main checkout, and is backed up separately.
+# Run it in Worktrees\<task>: the APK goes to Artifacts\<task>, as the storage rules (Model B) say.
 #   .\scripts\build-release.ps1 [-Out folder]
 param([string]$Out)
 $ErrorActionPreference = 'Stop'
@@ -9,7 +10,10 @@ $git = git -C $root rev-parse --path-format=absolute --git-common-dir
 if ($LASTEXITCODE) { throw 'Not a git checkout' }
 $project = Split-Path (Split-Path $git)
 $keys = "$project\keys"
-if (-not $Out) { $Out = "$project\Artifacts" }
+if (-not $Out) {
+    if ((Split-Path $root) -ne "$project\Worktrees") { throw "Run this in $project\Worktrees\<task>, or give -Out" }
+    $Out = "$project\Artifacts\$(Split-Path $root -Leaf)"
+}
 foreach ($f in 'shelter.jks', 'shelter-password.txt', 'old-debug.keystore', 'old-to-new.lineage') {
     if (-not (Test-Path "$keys\$f")) { throw "Missing $keys\$f. Restore it from the backup, do not create a new key." }
 }
