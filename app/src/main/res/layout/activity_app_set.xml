@@ -65,6 +65,7 @@
         <Button
             android:id="@+id/app_set_install"
             style="@style/Widget.AppCompat.Button.Colored"
+            android:textColor="@android:color/white"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
