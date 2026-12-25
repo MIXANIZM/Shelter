@@ -1,5 +1,21 @@
-Shelter
+Shelter, a fork by MIXANIZM
 ===
+
+**Русский.** Это изменённая версия [Shelter](https://github.com/PeterCxy/Shelter) от PeterCxy, не официальная. Изменения сделаны в декабре 2026 года:
+
+- вкладка «Рабочий» в системном выборе файлов и фото: приложения личного профиля могут взять выбранный файл из рабочего (отключается в настройках);
+- «Набор приложений»: список приложений, которые ставятся в рабочий профиль подряд, из личного профиля, из папки с APK или через Google Play;
+- проверка обновлений раз в день или из меню. Для этого добавлен доступ в интернет, о вас и телефоне ничего не передаётся.
+
+**[Скачать APK](https://github.com/MIXANIZM/Shelter/releases)**. Поверх официального Shelter не ставится: подпись другая, сначала нужно удалить рабочий профиль и официальную версию.
+
+**English.** This is a modified, unofficial version of [Shelter](https://github.com/PeterCxy/Shelter) by PeterCxy. Changes made in December 2026: a working "Work" tab in the system file and photo pickers; app sets, installed into the work profile one after another; a check for updates of this fork, once a day or from the menu (this is what the Internet permission is for; nothing about you or the device is sent). [Download the APK](https://github.com/MIXANIZM/Shelter/releases). It does not install over the official Shelter, since the signature differs.
+
+The source of each release is the commit with the same tag. License: GPL-3.0, see [LICENSE](LICENSE). Please do not report problems of this fork to the original author.
+
+The rest of this page is the original description. Its download links lead to the official version.
+
+---
 
 Shelter is a Free and Open-Source (FOSS) app that leverages the "Work Profile" feature of Android to provide an isolated space that you can install or clone apps into.
 

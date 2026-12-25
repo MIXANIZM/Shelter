@@ -1,3 +1,10 @@
+1.9.1-work.1 (fork by MIXANIZM)
+===
+
+- "Work" tab in the system file and photo pickers of the main profile.
+- App sets: install a list of apps into the work profile in one go.
+- Check for updates of this fork.
+
 1.9.1 (445)
 ===
 

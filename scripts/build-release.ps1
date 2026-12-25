@@ -1,7 +1,9 @@
 # Builds the release APK and signs it with the permanent key, so that it installs over the previous version.
 # Needs Android Studio with an SDK. The key is not in the repository: it lives in the "keys" folder next to
 # the main checkout, and is backed up separately.
-# Run it in Worktrees\<task>: the APK goes to Artifacts\<task>, as the storage rules (Model B) say.
+# Run it in Worktrees\<task>: the APK goes to Artifacts\<task>, together with latest.json.
+# The commit has to carry the tag of the release. Order: push the tag, publish the APK as a release of that tag,
+# check that it downloads, and only then commit latest.json to main: installed apps read it from there.
 #   .\scripts\build-release.ps1 [-Out folder]
 param([string]$Out)
 $ErrorActionPreference = 'Stop'
@@ -32,6 +34,7 @@ try {
 } finally { Pop-Location }
 
 $name = git -C $root describe --tags
+$code = [long](git -C $root log -1 --format=%ct)
 New-Item -ItemType Directory -Force $Out | Out-Null
 $apk = "$Out\Shelter-work-tab-$name.apk"
 # The lineage proves that the new key replaces the debug key of the first builds, so phones that
@@ -43,4 +46,14 @@ if ($LASTEXITCODE) { throw "Signing failed: $LASTEXITCODE" }
 Remove-Item "$apk.idsig" -ErrorAction SilentlyContinue
 & $java -jar $apksigner verify $apk
 if ($LASTEXITCODE) { throw 'Signature check failed' }
+$sum = (Get-FileHash $apk -Algorithm SHA256).Hash.ToLower()
+$file = Split-Path $apk -Leaf
+[IO.File]::WriteAllText("$Out\latest.json", @"
+{
+  "version": "$name",
+  "versionCode": $code,
+  "url": "https://github.com/MIXANIZM/Shelter/releases/download/$name/$file",
+  "sha256": "$sum"
+}
+"@.Replace("`r`n", "`n") + "`n")
 "Ready: $apk"
