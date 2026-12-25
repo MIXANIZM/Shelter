@@ -41,4 +41,8 @@
         android:title="@string/show_all"
         android:checkable="true"
         android:checked="false" />
+
+    <item
+        android:id="@+id/main_menu_update"
+        android:title="@string/update_check" />
 </menu>

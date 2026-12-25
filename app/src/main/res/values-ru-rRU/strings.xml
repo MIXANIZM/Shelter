@@ -151,4 +151,11 @@
     <string name="app_set_no_store">В рабочем профиле нет Google Play</string>
     <string name="app_set_done">Набор установлен</string>
     <string name="app_set_done_partly">Некоторые приложения не установлены</string>
+    <string name="update_check">Проверить обновления</string>
+    <string name="update_found">Вышла версия %s. Рабочий профиль и приложения в нём сохранятся.</string>
+    <string name="update_install">Обновить</string>
+    <string name="update_later">Позже</string>
+    <string name="update_downloading">Скачиваю обновление…</string>
+    <string name="update_none">У вас последняя версия</string>
+    <string name="update_failed">Не удалось проверить или скачать обновление</string>
 </resources>

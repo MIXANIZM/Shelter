@@ -22,6 +22,8 @@ public class LocalStorageManager {
     public static final String PREF_DISABLE_PICK_WORK_FILES = "disable_pick_work_files";
 
     public static final String PREF_APP_SET = "app_set";
+    // Days since the epoch
+    public static final String PREF_UPDATE_LAST_CHECK = "update_last_check";
     public static final String PREF_APP_SET_FOLDER = "app_set_folder";
 
     private static final String LIST_DIVIDER = ",";

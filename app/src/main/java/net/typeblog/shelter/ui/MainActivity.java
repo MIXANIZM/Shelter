@@ -38,8 +38,12 @@ import net.typeblog.shelter.services.KillerService;
 import net.typeblog.shelter.util.AppSet;
 import net.typeblog.shelter.util.LocalStorageManager;
 import net.typeblog.shelter.util.SettingsManager;
+import net.typeblog.shelter.util.Updates;
 import net.typeblog.shelter.util.UriForwardProxy;
 import net.typeblog.shelter.util.Utility;
+
+import java.io.File;
+import java.io.IOException;
 
 public class MainActivity extends AppCompatActivity {
     public static final String BROADCAST_CONTEXT_MENU_CLOSED = "net.typeblog.shelter.broadcast.CONTEXT_MENU_CLOSED";
@@ -76,6 +80,9 @@ public class MainActivity extends AppCompatActivity {
     // Show all applications or not
     // default to false
     boolean mShowAll = false;
+
+    // Looking for a new version, or downloading it
+    private boolean mUpdating = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -253,6 +260,86 @@ public class MainActivity extends AppCompatActivity {
         });
 
         if (sOpenAppSet) openAppSet();
+        else if (mStorage.getInt(LocalStorageManager.PREF_UPDATE_LAST_CHECK) != today()) lookForUpdate(false);
+    }
+
+    private static int today() {
+        return (int) (System.currentTimeMillis() / 86_400_000L);
+    }
+
+    // Once a day, or when the user asks for it
+    private void lookForUpdate(boolean asked) {
+        if (mUpdating) return;
+        mUpdating = true;
+        new Thread(() -> {
+            Updates.Release release = null;
+            boolean failed = false;
+            try {
+                release = Updates.find(getApplicationContext());
+            } catch (IOException e) {
+                failed = true;
+            }
+            final Updates.Release found = release;
+            final boolean error = failed;
+            runOnUiThread(() -> {
+                mUpdating = false;
+                if (isFinishing() || isDestroyed()) return;
+                if (found != null) {
+                    offerUpdate(found);
+                } else {
+                    if (!error) mStorage.setInt(LocalStorageManager.PREF_UPDATE_LAST_CHECK, today());
+                    if (asked) Toast.makeText(this,
+                            error ? R.string.update_failed : R.string.update_none, Toast.LENGTH_LONG).show();
+                }
+            });
+        }).start();
+    }
+
+    private void offerUpdate(Updates.Release release) {
+        new AlertDialog.Builder(this)
+                .setMessage(getString(R.string.update_found, release.version))
+                .setPositiveButton(R.string.update_install, (dialog, which) -> installUpdate(release))
+                // Do not offer it again today. Not done when the user agrees: Android may still
+                // have to ask for the permission to install, and restarts Shelter after that.
+                .setNegativeButton(R.string.update_later, (dialog, which) ->
+                        mStorage.setInt(LocalStorageManager.PREF_UPDATE_LAST_CHECK, today()))
+                .show();
+    }
+
+    private void installUpdate(Updates.Release release) {
+        if (mUpdating) return;
+        mUpdating = true;
+        Toast.makeText(this, R.string.update_downloading, Toast.LENGTH_LONG).show();
+        new Thread(() -> {
+            File apk = null;
+            try {
+                apk = Updates.fetch(getApplicationContext(), release);
+            } catch (IOException e) {
+                // Reported below
+            }
+            final File file = apk;
+            runOnUiThread(() -> {
+                mUpdating = false;
+                if (isFinishing() || isDestroyed()) return;
+                if (file == null) {
+                    Toast.makeText(this, R.string.update_failed, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                try {
+                    // Installing it in the main profile updates the work profile as well.
+                    // On success this process is killed, so there is nothing to do then.
+                    mServiceMain.installApk(new UriForwardProxy(getApplicationContext(), Uri.fromFile(file)),
+                            new IAppInstallCallback.Stub() {
+                                @Override
+                                public void callback(int result) {
+                                    file.delete();
+                                }
+                            });
+                } catch (RemoteException e) {
+                    Toast.makeText(this, R.string.update_failed, Toast.LENGTH_LONG).show();
+                }
+            });
+        }).start();
     }
 
     private void openAppSet() {
@@ -436,6 +523,9 @@ public class MainActivity extends AppCompatActivity {
             // Still starting when null; it will be opened once ready
             sOpenAppSet = true;
             if (mServiceMain != null && mServiceWork != null) openAppSet();
+            return true;
+        } else if (itemId == R.id.main_menu_update) {
+            lookForUpdate(true);
             return true;
         } else if (itemId == R.id.main_menu_show_all) {
             Runnable update = () -> {

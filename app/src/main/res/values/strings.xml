@@ -141,4 +141,11 @@
     <string name="app_set_no_store">Google Play is not available in the work profile</string>
     <string name="app_set_done">The set is installed</string>
     <string name="app_set_done_partly">Some apps were not installed</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_found">Version %s is out. The work profile and its apps stay as they are.</string>
+    <string name="update_install">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloading">Downloading the update…</string>
+    <string name="update_none">You have the latest version</string>
+    <string name="update_failed">Could not check for or download the update</string>
 </resources>
