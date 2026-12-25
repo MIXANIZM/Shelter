@@ -58,6 +58,13 @@
         <activity android:name=".ui.SettingsActivity"
             android:label="@string/settings" />
 
+        <!-- Apps to be installed into the work profile in one go -->
+        <!-- Not recreated on configuration changes: that would interrupt the installation -->
+        <activity android:name=".ui.AppSetActivity"
+            android:label="@string/app_set"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode"
+            android:exported="false" />
+
         <!-- An activity that wraps intents that cross the profile boundary -->
         <!-- Needed because only cross-profile Activity intents are supported -->
         <activity android:name=".ui.DummyActivity"
@@ -71,6 +78,7 @@
                 <action android:name="net.typeblog.shelter.action.TRY_START_SERVICE" />
                 <action android:name="net.typeblog.shelter.action.INSTALL_PACKAGE" />
                 <action android:name="net.typeblog.shelter.action.UNINSTALL_PACKAGE" />
+                <action android:name="net.typeblog.shelter.action.OPEN_STORE_PAGE" />
                 <action android:name="net.typeblog.shelter.action.UNFREEZE_AND_LAUNCH" />
                 <action android:name="net.typeblog.shelter.action.PUBLIC_UNFREEZE_AND_LAUNCH" />
                 <action android:name="net.typeblog.shelter.action.PUBLIC_FREEZE_ALL" />

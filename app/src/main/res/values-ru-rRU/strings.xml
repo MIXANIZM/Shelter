@@ -129,4 +129,26 @@
     <string name="settings_payment_stub">Заглушка платёжных сервисов</string>
     <string name="settings_pick_work_files">Вкладка «Рабочий» при выборе файлов</string>
     <string name="settings_pick_work_files_desc">Приложения основного профиля смогут выбирать файлы и фото рабочего профиля через вкладку «Рабочий» в системном выборе файлов и фото. Только чтение и только выбранные вами файлы.</string>
+    <string name="app_set">Набор приложений</string>
+    <string name="app_set_choose">Выбрать приложения</string>
+    <string name="app_set_folder">Папка с APK</string>
+    <string name="app_set_install">Установить набор</string>
+    <string name="app_set_stop">Остановить</string>
+    <string name="app_set_save">Сохранить список в файл</string>
+    <string name="app_set_load">Загрузить список из файла</string>
+    <string name="app_set_saved">Список сохранён</string>
+    <string name="app_set_file_error">Не удалось прочитать или записать файл</string>
+    <string name="app_set_loading">Загрузка…</string>
+    <string name="app_set_empty">Выберите приложения для рабочего профиля или папку с файлами APK. Список сохранится до следующей настройки рабочего профиля.</string>
+    <string name="app_set_summary">В наборе: %1$d. Установлено: %2$d, можно установить сейчас: %3$d, из Google Play: %4$d. Android попросит подтвердить каждое приложение.</string>
+    <string name="app_set_unreadable">Не удалось прочитать в папке: %d</string>
+    <string name="app_set_state_installing">Устанавливается…</string>
+    <string name="app_set_state_failed">Не установлено</string>
+    <string name="app_set_state_installed">Установлено в рабочем профиле</string>
+    <string name="app_set_state_main">Будет скопировано из личного профиля</string>
+    <string name="app_set_state_folder">Будет установлено из папки с APK</string>
+    <string name="app_set_state_store">Нажмите, чтобы открыть в Google Play рабочего профиля</string>
+    <string name="app_set_no_store">В рабочем профиле нет Google Play</string>
+    <string name="app_set_done">Набор установлен</string>
+    <string name="app_set_done_partly">Некоторые приложения не установлены</string>
 </resources>

@@ -21,6 +21,9 @@ public class LocalStorageManager {
     // Stored inverted so that the feature is ON by default (getBoolean defaults to false)
     public static final String PREF_DISABLE_PICK_WORK_FILES = "disable_pick_work_files";
 
+    public static final String PREF_APP_SET = "app_set";
+    public static final String PREF_APP_SET_FOLDER = "app_set_folder";
+
     private static final String LIST_DIVIDER = ",";
 
     private static LocalStorageManager sInstance = null;

@@ -35,6 +35,7 @@ import net.typeblog.shelter.services.IAppInstallCallback;
 import net.typeblog.shelter.services.IShelterService;
 import net.typeblog.shelter.services.IStartActivityProxy;
 import net.typeblog.shelter.services.KillerService;
+import net.typeblog.shelter.util.AppSet;
 import net.typeblog.shelter.util.LocalStorageManager;
 import net.typeblog.shelter.util.SettingsManager;
 import net.typeblog.shelter.util.UriForwardProxy;
@@ -59,6 +60,9 @@ public class MainActivity extends AppCompatActivity {
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), this::tryStartWorkServiceCb);
     private final ActivityResultLauncher<Intent> mBindWorkService =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), this::bindWorkServiceCb);
+
+    // Set when the app set screen has to be shown as soon as the services are there
+    static boolean sOpenAppSet = false;
 
     private LocalStorageManager mStorage = null;
 
@@ -108,9 +112,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupWizardCb(Boolean result) {
-        if (result)
+        if (result) {
+            // A list from the previous work profile: this is the time to use it
+            if (!AppSet.load().isEmpty()) sOpenAppSet = true;
             init();
-        else
+        } else
             finish();
     }
 
@@ -245,6 +251,18 @@ public class MainActivity extends AppCompatActivity {
             }
             return true;
         });
+
+        if (sOpenAppSet) openAppSet();
+    }
+
+    private void openAppSet() {
+        sOpenAppSet = false;
+        Intent intent = new Intent(this, AppSetActivity.class);
+        Bundle extras = new Bundle();
+        extras.putBinder("main_service", mServiceMain.asBinder());
+        extras.putBinder("profile_service", mServiceWork.asBinder());
+        intent.putExtra("extras", extras);
+        startActivity(intent);
     }
 
     // Get the service on the other side
@@ -413,6 +431,11 @@ public class MainActivity extends AppCompatActivity {
             return true;
         } else if (itemId == R.id.main_menu_install_app_to_profile) {
             mSelectApk.launch(null);
+            return true;
+        } else if (itemId == R.id.main_menu_app_set) {
+            // Still starting when null; it will be opened once ready
+            sOpenAppSet = true;
+            if (mServiceMain != null && mServiceWork != null) openAppSet();
             return true;
         } else if (itemId == R.id.main_menu_show_all) {
             Runnable update = () -> {

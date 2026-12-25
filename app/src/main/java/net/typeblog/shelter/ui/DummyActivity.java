@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.app.PendingIntent;
 import android.app.ProgressDialog;
 import android.app.admin.DevicePolicyManager;
+import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.ServiceConnection;
@@ -62,6 +63,7 @@ public class DummyActivity extends Activity {
     public static final String TRY_START_SERVICE = "net.typeblog.shelter.action.TRY_START_SERVICE";
     public static final String INSTALL_PACKAGE = "net.typeblog.shelter.action.INSTALL_PACKAGE";
     public static final String UNINSTALL_PACKAGE = "net.typeblog.shelter.action.UNINSTALL_PACKAGE";
+    public static final String OPEN_STORE_PAGE = "net.typeblog.shelter.action.OPEN_STORE_PAGE";
     public static final String UNFREEZE_AND_LAUNCH = "net.typeblog.shelter.action.UNFREEZE_AND_LAUNCH";
     public static final String PUBLIC_UNFREEZE_AND_LAUNCH = "net.typeblog.shelter.action.PUBLIC_UNFREEZE_AND_LAUNCH";
     public static final String PUBLIC_FREEZE_ALL = "net.typeblog.shelter.action.PUBLIC_FREEZE_ALL";
@@ -190,6 +192,8 @@ public class DummyActivity extends Activity {
             actionInstallPackage();
         } else if (UNINSTALL_PACKAGE.equals(intent.getAction())) {
             actionUninstallPackage();
+        } else if (OPEN_STORE_PAGE.equals(intent.getAction())) {
+            actionOpenStorePage();
         } else if (FINALIZE_PROVISION.equals(intent.getAction())) {
             actionFinalizeProvision();
         } else if (UNFREEZE_AND_LAUNCH.equals(intent.getAction()) || PUBLIC_UNFREEZE_AND_LAUNCH.equals(intent.getAction())) {
@@ -409,6 +413,22 @@ public class DummyActivity extends Activity {
 
             runOnUiThread(callback);
         }).start();
+    }
+
+    // Open the page of an app in the Play Store of this (work) profile
+    private void actionOpenStorePage() {
+        if (mIsProfileOwner) {
+            Intent intent = new Intent(Intent.ACTION_VIEW, new Uri.Builder()
+                    .scheme("market").authority("details")
+                    .appendQueryParameter("id", getIntent().getStringExtra("package")).build());
+            intent.setPackage("com.android.vending");
+            try {
+                startActivity(intent);
+            } catch (ActivityNotFoundException e) {
+                Toast.makeText(this, R.string.app_set_no_store, Toast.LENGTH_LONG).show();
+            }
+        }
+        finish();
     }
 
     private void actionUninstallPackage() {

@@ -119,4 +119,26 @@
     <string name="format_minutes">%d min</string>
     <string name="settings_pick_work_files">Work tab in file pickers</string>
     <string name="settings_pick_work_files_desc">Let apps in the main profile pick files and photos from the work profile via the \"Work\" tab of the system file and photo pickers. Read-only, only the files you choose.</string>
+    <string name="app_set">App set</string>
+    <string name="app_set_choose">Choose apps</string>
+    <string name="app_set_folder">APK folder</string>
+    <string name="app_set_install">Install the set</string>
+    <string name="app_set_stop">Stop</string>
+    <string name="app_set_save">Save list to file</string>
+    <string name="app_set_load">Load list from file</string>
+    <string name="app_set_saved">List saved</string>
+    <string name="app_set_file_error">Could not read or write this file</string>
+    <string name="app_set_loading">Loading…</string>
+    <string name="app_set_empty">Choose the apps you want in the work profile, or a folder with APK files. The list is kept for the next time you set up the work profile.</string>
+    <string name="app_set_summary">In the set: %1$d. Installed: %2$d, can be installed now: %3$d, from Google Play: %4$d. Android asks you to confirm each app.</string>
+    <string name="app_set_unreadable">Files in the folder that could not be read: %d</string>
+    <string name="app_set_state_installing">Installing…</string>
+    <string name="app_set_state_failed">Not installed</string>
+    <string name="app_set_state_installed">Installed in the work profile</string>
+    <string name="app_set_state_main">Will be copied from the main profile</string>
+    <string name="app_set_state_folder">Will be installed from the APK folder</string>
+    <string name="app_set_state_store">Tap to open in Google Play of the work profile</string>
+    <string name="app_set_no_store">Google Play is not available in the work profile</string>
+    <string name="app_set_done">The set is installed</string>
+    <string name="app_set_done_partly">Some apps were not installed</string>
 </resources>
