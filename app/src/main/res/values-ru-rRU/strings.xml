@@ -147,7 +147,7 @@
     <string name="app_set_state_installed">Установлено в рабочем профиле</string>
     <string name="app_set_state_main">Будет скопировано из личного профиля</string>
     <string name="app_set_state_folder">Будет установлено из папки с APK</string>
-    <string name="app_set_state_store">Нажмите, чтобы открыть в Google Play рабочего профиля</string>
+    <string name="app_set_state_store">Нажмите, чтобы открыть в Google Play</string>
     <string name="app_set_no_store">В рабочем профиле нет Google Play</string>
     <string name="app_set_done">Набор установлен</string>
     <string name="app_set_done_partly">Некоторые приложения не установлены</string>

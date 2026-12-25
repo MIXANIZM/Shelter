@@ -137,7 +137,7 @@
     <string name="app_set_state_installed">Installed in the work profile</string>
     <string name="app_set_state_main">Will be copied from the main profile</string>
     <string name="app_set_state_folder">Will be installed from the APK folder</string>
-    <string name="app_set_state_store">Tap to open in Google Play of the work profile</string>
+    <string name="app_set_state_store">Tap to open in Google Play</string>
     <string name="app_set_no_store">Google Play is not available in the work profile</string>
     <string name="app_set_done">The set is installed</string>
     <string name="app_set_done_partly">Some apps were not installed</string>

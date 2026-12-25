@@ -110,6 +110,13 @@ public class AppSetActivity extends AppCompatActivity {
     private boolean mResumed = false;
     private final Set<String> mFailed = new HashSet<>();
 
+    // Android kills Shelter in the work profile when the user allows it to install apps, which is
+    // asked for by the first installation. The screen is then opened again, and has to go on.
+    // Holds the apps not to be tried again; null = nothing to continue.
+    private static Set<String> sContinueWithout = null;
+    // Only once for each press of the button, so that this can never go on forever
+    private boolean mContinued = false;
+
     private ArrayAdapter<Item> mAdapter = null;
     private TextView mStatus = null;
     private Button mInstallButton = null;
@@ -178,6 +185,7 @@ public class AppSetActivity extends AppCompatActivity {
         if (!servicesAlive()) {
             // The services go away when we stay in background for long.
             // The main activity is the one that knows how to bring them back.
+            if (mRunning && !mContinued) sContinueWithout = new HashSet<>(mFailed);
             MainActivity.sOpenAppSet = true;
             startActivity(new Intent(this, MainActivity.class));
             finish();
@@ -335,6 +343,15 @@ public class AppSetActivity extends AppCompatActivity {
         if (mFolderUnreadable > 0) status += "\n" + getString(R.string.app_set_unreadable, mFolderUnreadable);
         mStatus.setText(status);
         mInstallButton.setEnabled(mRunning || installable > 0);
+
+        if (sContinueWithout != null && !mRunning) {
+            mFailed.addAll(sContinueWithout);
+            sContinueWithout = null;
+            mContinued = true;
+            fillQueue();
+            refresh();
+            if (mResumed) scheduleNext();
+        }
     }
 
     private String describe(Item item) {
@@ -513,13 +530,19 @@ public class AppSetActivity extends AppCompatActivity {
 
     private void startInstalling() {
         mFailed.clear();
+        mContinued = false;
+        fillQueue();
+        installNext();
+    }
+
+    private void fillQueue() {
         mQueue.clear();
         for (int i = 0; i < mAdapter.getCount(); i++) {
             Item item = mAdapter.getItem(i);
-            if (item.state == State.FROM_MAIN || item.state == State.FROM_FOLDER) mQueue.add(item.packageName);
+            if ((item.state == State.FROM_MAIN || item.state == State.FROM_FOLDER)
+                    && !mFailed.contains(item.packageName)) mQueue.add(item.packageName);
         }
         mRunning = true;
-        installNext();
     }
 
     private void stopInstalling() {
